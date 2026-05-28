@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VYLIX RESEARCH | Precision in Discovery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Space Grotesk', 'sans-serif'],
+        inter: ['Inter', 'sans-serif'],
+      },
+      colors: {
+        'deep-navy': '#020C1B',
+        'mid-navy': '#08132a',
+        'surface-low': '#101b33',
+        'surface-mid': '#151f37',
+        'surface-high': '#1f2942',
+        'surface-highest': '#2a344d',
+        'teal': '#00F5FF',
+        'teal-dim': '#41e4c0',
+        'primary-text': '#d9e2ff',
+        'muted-text': '#c5c6cd',
+        'vylix-border': '#1a1a1a',
+        'vylix-gray': '#888888',
+      }
+    }
+  }
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    background-color: #000;
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Glassmorphism */
+  .glass {
+    background: rgba(8, 19, 42, 0.65);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .glass-card {
+    background: rgba(10, 15, 30, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.07);
+    transition: border-color 0.3s ease;
+  }
+  .glass-card:hover {
+    border-color: rgba(0, 245, 255, 0.25);
+  }
+  /* Teal glow */
+  .teal-glow {
+    box-shadow: 0 0 30px rgba(0, 245, 255, 0.15);
+  }
+  .teal-text-glow {
+    text-shadow: 0 0 40px rgba(0, 245, 255, 0.4);
+  }
+  /* Data pulse animation */
+  @keyframes pulse-ring {
+    0% { transform: scale(0.8); opacity: 0.6; }
+    80%, 100% { transform: scale(2.2); opacity: 0; }
+  }
+  .data-pulse {
+    animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  }
+  /* Marquee */
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .marquee-inner {
+    display: inline-flex;
+    animation: marquee 35s linear infinite;
+    white-space: nowrap;
+  }
+  /* Rotating rings */
+  @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes spin-slow-rev { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+  .spin-60 { animation: spin-slow 60s linear infinite; }
+  .spin-40-rev { animation: spin-slow-rev 40s linear infinite; }
+  .spin-25 { animation: spin-slow 25s linear infinite; }
+  /* Hover lift */
+  .lift { transition: transform 0.3s ease; }
+  .lift:hover { transform: translateY(-4px); }
+  /* Grid overlay bg */
+  .grid-bg {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M0 39.5h40v.5H0zM39.5 0v40h.5V0z' fill='rgba(255,255,255,0.025)'/%3E%3C/svg%3E");
+  }
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #000; }
+  ::-webkit-scrollbar-thumb { background: #1f1f1f; border-radius: 2px; }
+  /* Nav link hover */
+  .nav-link {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #888;
+    transition: color 0.2s;
+  }
+  .nav-link:hover { color: #fff; }
+  .nav-link.active { color: #fff; border-bottom: 1px solid #fff; padding-bottom: 2px; }
+  /* Product card */
+  .product-card {
+    background: #0d0d0d;
+    border-radius: 28px;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .product-card:hover {
+    border-color: rgba(255,255,255,0.14);
+    transform: translateY(-2px);
+  }
+  /* Badge */
+  .badge {
+    background: rgba(0,0,0,0.75);
+    border: 1px solid rgba(255,255,255,0.08);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: #fff;
+    display: inline-block;
+  }
+  /* Trust card */
+  .trust-card {
+    border: 1px solid #111;
+    background: rgba(255,255,255,0.015);
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+  }
+  /* Section label */
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #555;
+  }
+  /* Teal accent line */
+  .teal-accent {
+    width: 32px;
+    height: 2px;
+    background: #00F5FF;
+    display: block;
+  }
+  /* Promise item */
+  .promise-num {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #1f1f1f;
+    background: rgba(255,255,255,0.02);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  /* Research card image overlay */
+  .insight-img-wrap {
+    position: relative;
+    height: 180px;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .insight-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  .insight-img-wrap:hover img { transform: scale(1.05); }
+  .insight-img-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom right, rgba(2,12,27,0.75), rgba(21,31,55,0.6));
+    pointer-events: none;
+  }
+  /* Footer link */
+  .footer-link {
+    font-size: 13px;
+    color: #555;
+    text-decoration: none;
+    transition: color 0.2s;
+    display: block;
+    padding: 4px 0;
+  }
+  .footer-link:hover { color: #fff; }
+  /* Mobile menu */
+  #mobile-menu {
+    display: none;
+  }
+  #mobile-menu.open {
+    display: block;
+  }
+  /* Expertise cards alternating accent colors */
+  .exp-teal { color: #00F5FF; }
+  .exp-green { color: #41e4c0; }
+  .exp-blue { color: #b6c6ed; }
+  .exp-purple { color: #b9c7e4; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     ANNOUNCEMENT BAR
+════════════════════════════════════════════════ -->
+<div style="background:#000; border-bottom:1px solid #111; padding:10px 0; text-align:center;">
+  <span style="font-size:10px; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; color:#aaa;">
+    Free Shipping on Orders $250+
+    <span style="margin:0 12px; color:#333;">|</span>
+    For Research Use Only
+    <span style="margin:0 12px; color:#333;">|</span>
+    COA Included with Every Order
+  </span>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     STICKY NAVIGATION
+════════════════════════════════════════════════ -->
+<header id="site-header" style="position:sticky; top:0; z-index:999; background:rgba(0,0,0,0.88); backdrop-filter:blur(20px); border-bottom:1px solid #111; transition:all 0.3s;">
+  <div style="max-width:1280px; margin:0 auto; padding:0 40px; height:80px; display:flex; align-items:center; justify-content:space-between;">
+    <!-- Logo -->
+    <a href="#" style="display:flex; align-items:center; gap:10px; text-decoration:none;">
+      <div style="width:32px; height:32px; border-radius:8px; background:rgba(0,245,255,0.08); border:1px solid rgba(0,245,255,0.25); display:flex; align-items:center; justify-content:center;">
+        <span class="material-symbols-outlined" style="color:#00F5FF; font-size:18px; font-variation-settings:'FILL' 1;">science</span>
+      </div>
+      <span style="font-size:20px; font-weight:700; letter-spacing:-0.03em; color:#fff;">VYLIX</span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav style="display:flex; align-items:center; gap:32px;" class="hidden-mobile">
+      <a href="#shop" class="nav-link active">Home</a>
+      <a href="#shop" class="nav-link">Shop</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#expertise" class="nav-link">Expertise</a>
+      <a href="#insights" class="nav-link">Insights</a>
+      <a href="#coa" class="nav-link">COA</a>
+      <a href="#partners" class="nav-link">Research Partners</a>
+    </nav>
+
+    <!-- Icons -->
+    <div style="display:flex; align-items:center; gap:20px;">
+      <button style="background:none; border:none; color:#888; cursor:pointer; transition:color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#888'" aria-label="Account">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button style="background:none; border:none; color:#888; cursor:pointer; transition:color 0.2s; position:relative;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#888'" aria-label="Cart">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span style="position:absolute; top:-6px; right:-6px; background:#00F5FF; color:#000; font-size:9px; font-weight:700; width:16px; height:16px; border-radius:50%; display:flex; align-items:center; justify-content:center;">2</span>
+      </button>
+      <!-- Mobile menu toggle -->
+      <button id="menu-toggle" style="background:none; border:none; color:#888; cursor:pointer; display:none;" onclick="toggleMenu()">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" style="background:#050505; border-top:1px solid #111; padding:20px 24px;">
+    <nav style="display:flex; flex-direction:column; gap:16px;">
+      <a href="#" class="nav-link" style="font-size:13px;">Home</a>
+      <a href="#shop" class="nav-link" style="font-size:13px;">Shop</a>
+      <a href="#about" class="nav-link" style="font-size:13px;">About</a>
+      <a href="#expertise" class="nav-link" style="font-size:13px;">Expertise</a>
+      <a href="#insights" class="nav-link" style="font-size:13px;">Insights</a>
+      <a href="#coa" class="nav-link" style="font-size:13px;">COA</a>
+      <a href="#partners" class="nav-link" style="font-size:13px;">Research Partners</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════
+     HERO SECTION
+════════════════════════════════════════════════ -->
+<section style="position:relative; min-height:88vh; display:flex; align-items:center; overflow:hidden; background:#000; border-bottom:1px solid rgba(255,255,255,0.04);">
+  <!-- Background glow blobs -->
+  <div style="position:absolute; top:-10%; right:-5%; width:700px; height:700px; background:rgba(0,245,255,0.04); border-radius:50%; filter:blur(120px); pointer-events:none;"></div>
+  <div style="position:absolute; bottom:-15%; left:-10%; width:500px; height:500px; background:rgba(182,198,237,0.03); border-radius:50%; filter:blur(100px); pointer-events:none;"></div>
+  <!-- Grid overlay -->
+  <div class="grid-bg" style="position:absolute; inset:0; opacity:0.4; pointer-events:none;"></div>
+
+  <div style="max-width:1280px; margin:0 auto; padding:100px 40px 80px; position:relative; z-index:10; width:100%; display:grid; grid-template-columns:1fr auto; gap:60px; align-items:center;">
+    <!-- Left: Copy -->
+    <div style="max-width:640px;">
+      <!-- Live badge -->
+      <div style="display:inline-flex; align-items:center; gap:8px; border:1px solid rgba(0,245,255,0.18); background:rgba(0,245,255,0.04); border-radius:999px; padding:6px 14px 6px 10px; margin-bottom:36px;">
+        <div style="position:relative; width:8px; height:8px;">
+          <div style="position:absolute; inset:0; border-radius:50%; background:#00F5FF;"></div>
+          <div class="data-pulse" style="position:absolute; inset:0; border-radius:50%; background:#00F5FF;"></div>
+        </div>
+        <span style="font-size:10px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#00F5FF;">Live Research Streams Active</span>
+      </div>
+
+      <h1 style="font-size:clamp(48px,6vw,80px); font-weight:700; letter-spacing:-0.04em; line-height:1.0; margin:0 0 24px; color:#fff;">
+        VYLIX<br>
+        <span style="color:#00F5FF;" class="teal-text-glow">RESEARCH</span>
+      </h1>
+
+      <p style="font-size:18px; line-height:1.7; color:#777; margin:0 0 40px; max-width:520px; font-family:'Inter',sans-serif; font-weight:400;">
+        Where precision meets excellence. Laboratory-grade research compounds with 99%+ purity, trusted by researchers worldwide. Independently verified. Same-day shipping.
+      </p>
+
+      <!-- Stats row -->
+      <div style="display:flex; gap:0; margin-bottom:44px; border-top:1px solid #111; border-bottom:1px solid #111; padding:20px 0;">
+        <div style="flex:1; padding-right:24px; border-right:1px solid #111;">
+          <div style="font-size:28px; font-weight:700; letter-spacing:-0.03em; margin-bottom:4px;">99%+</div>
+          <div style="font-size:10px; font-weight:700; letter-spacing:0.2em; color:#444; text-transform:uppercase;">Purity</div>
+        </div>
+        <div style="flex:1; padding:0 24px; border-right:1px solid #111;">
+          <div style="font-size:28px; font-weight:700; letter-spacing:-0.03em; margin-bottom:4px;">SAME</div>
+          <div style="font-size:10px; font-weight:700; letter-spacing:0.2em; color:#444; text-transform:uppercase;">Day Ship</div>
+        </div>
+        <div style="flex:1; padding-left:24px;">
+          <div style="font-size:28px; font-weight:700; letter-spacing:-0.03em; margin-bottom:4px;">COA</div>
+          <div style="font-size:10px; font-weight:700; letter-spacing:0.2em; color:#444; text-transform:uppercase;">Included</div>
+        </div>
+      </div>
+
+      <!-- CTAs -->
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="#shop" style="display:inline-flex; align-items:center; gap:8px; background:#fff; color:#000; padding:14px 32px; border-radius:999px; font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; text-decoration:none; transition:background 0.2s;" onmouseover="this.style.background='#e0e0e0'" onmouseout="this.style.background='#fff'">
+          SHOP NOW
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#about" style="display:inline-flex; align-items:center; gap:8px; background:transparent; color:#fff; padding:14px 32px; border-radius:999px; border:1px solid #222; font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; text-decoration:none; transition:border-color 0.2s, background 0.2s;" onmouseover="this.style.background='#111'; this.style.borderColor='#333'" onmouseout="this.style.background='transparent'; this.style.borderColor='#222'">
+          LEARN MORE
+        </a>
+      </div>
+    </div>
+
+    <!-- Right: DNA Animation (desktop only) -->
+    <div style="width:420px; height:520px; position:relative; display:flex; align-items:center; justify-content:center; flex-shrink:0;" class="hero-orb">
+      <!-- Ambient glow behind canvas -->
+      <div style="position:absolute; inset:0; background:radial-gradient(ellipse at center, rgba(0,245,255,0.07) 0%, transparent 70%); pointer-events:none; border-radius:16px;"></div>
+      <!-- Corner label -->
+      <div style="position:absolute; top:12px; left:16px; display:flex; align-items:center; gap:6px; z-index:2;">
+        <div style="width:6px; height:6px; border-radius:50%; background:#00F5FF; box-shadow:0 0 8px #00F5FF;"></div>
+        <span style="font-size:9px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#00F5FF; opacity:0.7;">DNA SEQUENCE ACTIVE</span>
+      </div>
+      <!-- Scan line overlay -->
+      <div id="dna-scanline" style="position:absolute; left:0; right:0; height:2px; background:linear-gradient(90deg, transparent, rgba(0,245,255,0.35), transparent); pointer-events:none; z-index:2; border-radius:1px;"></div>
+      <!-- Canvas -->
+      <canvas id="dnaCanvas" width="420" height="520" style="display:block; border-radius:12px; border:1px solid rgba(0,245,255,0.08);"></canvas>
+      <!-- Bottom data readout -->
+      <div style="position:absolute; bottom:12px; left:16px; right:16px; display:flex; justify-content:space-between; align-items:center; z-index:2;">
+        <span style="font-size:8px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#444;">HELIX RENDER</span>
+        <span id="dna-frame-counter" style="font-size:8px; font-weight:700; letter-spacing:0.12em; color:#1f3a3a; font-family:'Inter',monospace;">0000</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  const canvas = document.getElementById('dnaCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+
+  // Scan line animation
+  const scanLine = document.getElementById('dna-scanline');
+  let scanY = 0, scanDir = 1;
+  const counter = document.getElementById('dna-frame-counter');
+  let frameCount = 0;
+
+  // DNA config
+  const NUM_PAIRS = 22;
+  const HELIX_AMP = 90;        // horizontal amplitude
+  const HELIX_CX = W / 2;     // center x
+  const SPACING = H / (NUM_PAIRS - 1);
+  const FREQ = (2 * Math.PI) / (NUM_PAIRS * SPACING / NUM_PAIRS);
+
+  // Base pair colors (ATCG palette)
+  const BASE_COLORS = [
+    { fill: '#00F5FF', glow: 'rgba(0,245,255,0.8)' },
+    { fill: '#41e4c0', glow: 'rgba(65,228,192,0.8)' },
+    { fill: '#b6c6ed', glow: 'rgba(182,198,237,0.8)' },
+    { fill: '#5bbfff', glow: 'rgba(91,191,255,0.8)' },
+  ];
+
+  // Floating particles
+  const particles = Array.from({ length: 28 }, () => ({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    r: Math.random() * 1.5 + 0.4,
+    vx: (Math.random() - 0.5) * 0.25,
+    vy: (Math.random() - 0.5) * 0.25,
+    alpha: Math.random() * 0.4 + 0.05,
+    color: BASE_COLORS[Math.floor(Math.random() * BASE_COLORS.length)].fill,
+  }));
+
+  let t = 0;
+
+  function drawGlow(x, y, radius, color) {
+    const grad = ctx.createRadialGradient(x, y, 0, x, y, radius * 2.5);
+    grad.addColorStop(0, color.replace(')', ', 0.55)').replace('rgb', 'rgba'));
+    grad.addColorStop(1, 'transparent');
+    ctx.beginPath();
+    ctx.arc(x, y, radius * 2.5, 0, Math.PI * 2);
+    ctx.fillStyle = grad;
+    ctx.fill();
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, W, H);
+
+    // Dark background with subtle gradient
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#010810');
+    bg.addColorStop(0.5, '#020c1b');
+    bg.addColorStop(1, '#010810');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Vertical center glow
+    const vGrad = ctx.createLinearGradient(HELIX_CX - 60, 0, HELIX_CX + 60, 0);
+    vGrad.addColorStop(0, 'transparent');
+    vGrad.addColorStop(0.5, 'rgba(0,245,255,0.025)');
+    vGrad.addColorStop(1, 'transparent');
+    ctx.fillStyle = vGrad;
+    ctx.fillRect(HELIX_CX - 60, 0, 120, H);
+
+    // Draw particles
+    for (const p of particles) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = p.alpha;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+
+    // Compute helix node positions for both strands
+    const strandA = [], strandB = [];
+    for (let i = 0; i < NUM_PAIRS; i++) {
+      const y = 30 + i * SPACING;
+      const angle = t + i * (Math.PI * 2 / (NUM_PAIRS * 0.55));
+      const xA = HELIX_CX + Math.cos(angle) * HELIX_AMP;
+      const xB = HELIX_CX + Math.cos(angle + Math.PI) * HELIX_AMP;
+      // depth cue: nodes closer (cos>0) are brighter
+      const depthA = (Math.cos(angle) + 1) / 2;
+      const depthB = (Math.cos(angle + Math.PI) + 1) / 2;
+      strandA.push({ x: xA, y, depth: depthA, angle });
+      strandB.push({ x: xB, y, depth: depthB, angle: angle + Math.PI });
+    }
+
+    // Draw strand backbones (smooth curves)
+    function drawBackbone(points, baseAlpha) {
+      ctx.beginPath();
+      ctx.moveTo(points[0].x, points[0].y);
+      for (let i = 1; i < points.length - 1; i++) {
+        const mx = (points[i].x + points[i + 1].x) / 2;
+        const my = (points[i].y + points[i + 1].y) / 2;
+        ctx.quadraticCurveTo(points[i].x, points[i].y, mx, my);
+      }
+      ctx.lineTo(points[points.length - 1].x, points[points.length - 1].y);
+      ctx.strokeStyle = `rgba(0,245,255,${baseAlpha})`;
+      ctx.lineWidth = 1.5;
+      ctx.shadowColor = '#00F5FF';
+      ctx.shadowBlur = 6;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+    }
+    drawBackbone(strandA, 0.22);
+    drawBackbone(strandB, 0.22);
+
+    // Draw cross-rungs (base pairs) — only when both nodes are visible (not crossed)
+    for (let i = 0; i < NUM_PAIRS; i++) {
+      const a = strandA[i], b = strandB[i];
+      const col = BASE_COLORS[i % BASE_COLORS.length];
+      const midDepth = (a.depth + b.depth) / 2;
+      // Only draw rung if it's "facing front" (depth cue)
+      const alpha = 0.08 + midDepth * 0.38;
+
+      // Rung line
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.strokeStyle = col.fill;
+      ctx.lineWidth = 1;
+      ctx.globalAlpha = alpha;
+      ctx.shadowColor = col.fill;
+      ctx.shadowBlur = midDepth > 0.5 ? 8 : 2;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+      ctx.globalAlpha = 1;
+
+      // Mid-point accent dot on rung
+      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      if (midDepth > 0.6) {
+        ctx.beginPath();
+        ctx.arc(mx, my, 1.5, 0, Math.PI * 2);
+        ctx.fillStyle = col.fill;
+        ctx.globalAlpha = midDepth * 0.5;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    // Draw strand nodes
+    function drawNodes(points) {
+      for (let i = 0; i < points.length; i++) {
+        const { x, y, depth } = points[i];
+        const col = BASE_COLORS[i % BASE_COLORS.length];
+        const r = 3 + depth * 4;
+        const alpha = 0.3 + depth * 0.7;
+
+        // Outer glow
+        if (depth > 0.45) {
+          const grd = ctx.createRadialGradient(x, y, 0, x, y, r * 3.5);
+          grd.addColorStop(0, col.glow.replace('0.8)', `${depth * 0.4})`));
+          grd.addColorStop(1, 'transparent');
+          ctx.beginPath();
+          ctx.arc(x, y, r * 3.5, 0, Math.PI * 2);
+          ctx.fillStyle = grd;
+          ctx.fill();
+        }
+
+        // Node dot
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fillStyle = col.fill;
+        ctx.globalAlpha = alpha;
+        ctx.shadowColor = col.fill;
+        ctx.shadowBlur = depth > 0.6 ? 14 : 4;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.globalAlpha = 1;
+
+        // Highlight
+        ctx.beginPath();
+        ctx.arc(x - r * 0.25, y - r * 0.3, r * 0.35, 0, Math.PI * 2);
+        ctx.fillStyle = '#fff';
+        ctx.globalAlpha = depth * 0.5;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    }
+    drawNodes(strandA);
+    drawNodes(strandB);
+
+    // Scan line
+    scanY += scanDir * 0.55;
+    if (scanY > H) scanDir = -1;
+    if (scanY < 0) scanDir = 1;
+    scanLine.style.top = Math.round(scanY) + 'px';
+
+    // Frame counter
+    frameCount++;
+    counter.textContent = String(frameCount).padStart(4, '0');
+
+    t += 0.012;
+    requestAnimationFrame(render);
+  }
+
+  render();
+})();
+</script>
+
+<!-- ═══════════════════════════════════════════════
+     MARQUEE
+════════════════════════════════════════════════ -->
+<div style="border-top:1px solid #111; border-bottom:1px solid #111; background:#040404; padding:14px 0; overflow:hidden;">
+  <div class="marquee-inner" style="gap:0;">
+    <span style="display:inline-flex; align-items:center; gap:28px; padding-right:28px; font-size:11px; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; color:#444;">
+      <span>COAs Provided</span><span style="color:#1a1a1a;">•</span>
+      <span style="color:#fff;">99%+ Purity Guaranteed</span><span style="color:#1a1a1a;">•</span>
+      <span>US-Based</span><span style="color:#1a1a1a;">•</span>
+      <span>Lab Certified</span><span style="color:#1a1a1a;">•</span>
+      <span>Free Shipping on $250+</span><span style="color:#1a1a1a;">•</span>
+      <span>Same-Day Dispatch</span><span style="color:#1a1a1a;">•</span>
+      <span>Third-Party Tested</span><span style="color:#1a1a1a;">•</span>
+    </span>
+    <span style="display:inline-flex; align-items:center; gap:28px; padding-right:28px; font-size:11px; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; color:#444;">
+      <span>COAs Provided</span><span style="color:#1a1a1a;">•</span>
+      <span style="color:#fff;">99%+ Purity Guaranteed</span><span style="color:#1a1a1a;">•</span>
+      <span>US-Based</span><span style="color:#1a1a1a;">•</span>
+      <span>Lab Certified</span><span style="color:#1a1a1a;">•</span>
+      <span>Free Shipping on $250+</span><span style="color:#1a1a1a;">•</span>
+      <span>Same-Day Dispatch</span><span style="color:#1a1a1a;">•</span>
+      <span>Third-Party Tested</span><span style="color:#1a1a1a;">•</span>
+    </span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     POPULAR PRODUCTS
+════════════════════════════════════════════════ -->
+<section id="shop" style="padding:96px 0; background:#000;">
+  <div style="max-width:1280px; margin:0 auto; padding:0 40px;">
+    <!-- Header -->
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:48px; border-bottom:1px solid #111; padding-bottom:24px;">
+      <div>
+        <div class="section-label" style="margin-bottom:8px;">Our Collection</div>
+        <h2 style="font-size:clamp(32px,4vw,52px); font-weight:700; letter-spacing:-0.04em; margin:0;">POPULAR PRODUCTS</h2>
+      </div>
+      <a href="#" style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#888; text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#888'">
+        VIEW ALL
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <!-- Product Grid -->
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:20px;">
+
+      <!-- Product 1 -->
+      <div>
+        <div class="product-card" style="aspect-ratio:4/5; display:flex; align-items:center; justify-content:center; padding:28px; position:relative; overflow:hidden;">
+          <div style="position:absolute; top:14px; left:14px; z-index:2; display:flex; flex-direction:column; gap:6px;">
+            <span class="badge">FEATURED</span>
+          </div>
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlJhZApXqkh7Y-dqH_KlkIBYycV6xZWbSFsQO21yAWDnBAvH_TyKYui3jq9UZX1AsbAw4c7QPqiCKEPaBEfEhZD2KODQbHHh4w8K93wzYgaryTq6EuWsVFvKfCuCuiU5VAkLE4pdnH3OxOihNrFJM7IwZr8h9Ggl2Xbq7sZya_srOop1eeFa-xdebjBB95hnwIcgHygdDqkLBMnz80BW3mXq_1q8LkU8O98o8YTRTccOQrlvJpIyzBJ15HIOEXAMtAVEo6Wl3FXS1c" alt="GLP-3 RT" style="max-height:70%; object-fit:contain; transition:transform 0.5s; position:relative; z-index:1;" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
+          <div style="position:absolute; bottom:0; left:0; right:0; height:50%; background:linear-gradient(to top, rgba(0,0,0,0.7), transparent); pointer-events:none;"></div>
+        </div>
+        <div style="padding:16px 4px 0;">
+          <div style="font-size:10px; font-weight:700; letter-spacing:0.2em; color:#444; text-transform:uppercase; margin-bottom:6px;">COMPOUNDS • 99%+</div>
+          <h3 style="font-size:17px; font-weight:700; margin:0 0 4px;">GLP-3 RT</h3>
+          <p style="font-size:13px; color:#555; margin:0 0 14px;">10mg</p>
+          <div style="font-size:13px; color:#666; margin-bottom:10px;">From <span style="font-size:22px; font-weight:700; color:#fff;">$89.99</span></div>
+          <button style="width:100%; border:1px solid #1f1f1f; background:transparent; color:#fff; padding:10px; border-radius:999px; font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; cursor:pointer; transition:background 0.2s;" onmouseover="this.style.background='#111'" onmouseout="this.style.background='transparent'">SELECT OPTIONS</button>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div>
+        <div class="product-card" style="aspect-ratio:4/5; display:flex; align-items:center; justify-content:center; padding:28px; position:relative; overflow:hidden;">
+          <div style="position:absolute; top:14px; left:14px; z-index:2;">
+            <span class="badge">FEATURED</span>
+          </div>
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2I5IFzgUr5YfBLD2COmhrbmHsgKODxCTRL0uQ2mCBaQOsC6BAL5CvyeX8gsz8Zf4_9hxu9F9dhp8qBCxaknL6cwKihv8SrWwRq0YOrRp_H8R5FIohfYcErwiY93PlHgRvnKUF1i9EhldmTjg3Kg1vCqEBnti0HwSZh3gaoiBLVklkCyiSu-0TgS0_I4l-pZKvIksBNlB4ESUSuzWm6lFFhDrsZcBT1DXc4UDIt3VRQUHhlOOpJXVZ9i4qYz0El_punLahi6Zh7Pp9" alt="GHK-Cu" style="max-height:70%; object-fit:contain; transition:transform 0.5s; position:relative; z-index:1;" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
+          <div style="position:absolute; bottom:0; left:0; right:0; height:50%; background:linear-gradient(to top, rgba(0,0,0,0.7), transparent); pointer-events:none;"></div>
+        </div>
+        <div style="padding:16px 4px 0;">
+          <div style="font-size:10px; font-weight:700; letter-spacing:0.2em; color:#444; text-transform:uppercase; margin-bottom:6px;">COMPOUNDS • 99%+</div>
+          <h3 style="font-size:17px; font-weight:700; margin:0 0 4px;">GHK-Cu</h3>
+          <p style="font-size:13px; color:#555; margin:0 0 14px;">50mg</p>
+          <div style="font-size:13px; color:#666; margin-bottom:10px;">From <span style="font-size:22px; font-weight:700; color:#fff;">$39.99</span></div>
+          <button style="width:100%; border:1px solid #1f1f1f; background:transparent; color:#fff; padding:10px; border-radius:999px; font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; cursor:pointer; transition:background 0.2s;" onmouseover="this.style.background='#111'" onmouseout="this.style.background='transparent'">SELECT OPTIONS</button>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div>
+        <div class="product-card" style="aspect-ratio:4/5; display:flex; align-items:center; justify-content:center; padding:28px; position:relative; overflow:hidden;">
+          <div style="position:absolute; top:14px; left:14px; z-index:2; display:flex; flex-direction:column; gap:6px;">
+            <span class="badge">SALE</span>
+            <span class="badge">FEATURED</span>
+          </div>
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3bv2cLuRC_zfcQClWFBUSuzX_o-OOV6GEAvj4pmIE84eQny2CxYMRfX6Dw24TwimkIqZD-3cK2cgHamLtSvUYUKnEcGUVIHnCV25uN41DY8uQSiE1SY7PI72AP22PkGxwYsetVfWpHN3RyJ6C1_mqYLzK7O6mBwKsW8tJ98KZzmXsOLkK5135ZiquF9uYFpM6KLA1sS94W13rHRMnXxNvW56ZYDJV66JSCGfZFpqRtf3t889nnaP4mxsLlq2Tg21qCDjkcKJauXtQ" alt="CJC 1295" style="max-height:70%; object-fit:contain; transition:transform 0.5s; position:relative; z-index:1;" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
+          <div style="position:absolute; bottom:0; left:0; right:0; height:50%; background:linear-gradient(to top, rgba(0,0,0,0.7), transparent); pointer-events:none;"></div>
+        </div>
+        <div style="padding:16px 4px 0;">
+          <div style="font-size:10px; font-weight:700; letter-spacing:0.2em; color:#444; text-transform:uppercase; margin-bottom:6px;">BLENDS • 99%+</div>
+          <h3 style="font-size:15px; font-weight:700; margin:0 0 4px; line-height:1.3;">CJC 1295 no dac + Ipamorelin 5mg/5mg</h3>
+          <p style="font-size:13px; color:#555; margin:0 0 14px;">5mg/5mg</p>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="font-size:22px; font-weight:700;">$82.50</span>
+            <span style="font-size:13px; color:#444; text-decoration:line-through;">$89.00</span>
+          </div>
+          <button style="width:100%; border:none; background:#fff; color:#000; padding:10px; border-radius:999px; font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; cursor:pointer; transition:background 0.2s; display:flex; align-items:center; justify-content:center; gap:6px;" onmouseover="this.style.background='#e0e0e0'" onmouseout="this.style.background='#fff'">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            ADD TO CART
+          </button>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div>
+        <div class="product-card" style="aspect-ratio:4/5; display:flex; align-items:center; justify-content:center; padding:28px; position:relative; overflow:hidden;">
+          <div style="position:absolute; top:14px; left:14px; z-index:2; display:flex; flex-direction:column; gap:6px;">
+            <span class="badge">SALE</span>
+            <span class="badge">FEATURED</span>
+          </div>
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPOqqLAV4N6T_NKFMWPNjubIt2_LrQVbNZ26Bhd6cav4DHef26apbwLNtI_G7R0UdLOOqo-fY1k3No7kPK5hqc11DfLxxVFHtErErgYVND5399kh7oxT0thS7ycHJsb3JsImOqMsT8XQZvWrYtbJ8hYmsb6IKTx6cUga9S8v46-V2sjVEQws9Mdz8FCm8KXiAhffMn2bWzxSY43F2azFtzMqHMN5s9jPm4lyciCj7UeDoXDbKQ14SYVJwQdYnU9E5AJPMpxlJszsrV" alt="KLOW" style="max-height:70%; object-fit:contain; transition:transform 0.5s; position:relative; z-index:1;" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
+          <div style="position:absolute; bottom:0; left:0; right:0; height:50%; background:linear-gradient(to top, rgba(0,0,0,0.7), transparent); pointer-events:none;"></div>
+        </div>
+        <div style="padding:16px 4px 0;">
+          <div style="font-size:10px; font-weight:700; letter-spacing:0.2em; color:#444; text-transform:uppercase; margin-bottom:6px;">BLENDS • 99%+</div>
+          <h3 style="font-size:15px; font-weight:700; margin:0 0 4px; line-height:1.3;">KLOW 80mg (KPV/GHK-Cu/BPC157/TB500)</h3>
+          <p style="font-size:13px; color:#555; margin:0 0 14px;">80mg total</p>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="font-size:22px; font-weight:700;">$104.99</span>
+            <span style="font-size:13px; color:#444; text-decoration:line-through;">$130.00</span>
+          </div>
+          <button style="width:100%; border:none; background:#fff; color:#000; padding:10px; border-radius:999px; font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; cursor:pointer; transition:background 0.2s; display:flex; align-items:center; justify-content:center; gap:6px;" onmouseover="this.style.background='#e0e0e0'" onmouseout="this.style.background='#fff'">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            ADD TO CART
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- View All CTA -->
+    <div style="text-align:center; margin-top:52px;">
+      <a href="#" style="display:inline-flex; align-items:center; gap:8px; background:#fff; color:#000; padding:14px 36px; border-radius:999px; font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; text-decoration:none; transition:background 0.2s;" onmouseover="this.style.background='#e0e0e0'" onmouseout="this.style.background='#fff'">
+        VIEW ALL PRODUCTS
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     TRUST BANNER
+════════════════════════════════════════════════ -->
+<section style="border-top:1px solid #0d0d0d; border-bottom:1px solid #0d0d0d; background:#050505; padding:60px 0;">
+  <div style="max-width:1280px; margin:0 auto; padding:0 40px; display:grid; grid-template-columns:repeat(3,1fr); gap:40px;">
+    <!-- Trust 1 -->
+    <div style="display:flex; gap:16px; align-items:flex-start;">
+      <div style="background:#0f0f0f; border:1px solid #1a1a1a; padding:12px; border-radius:12px; flex-shrink:0;">
+        <svg width="22" height="22" fill="none" stroke="#00F5FF" stroke-width="1.5" viewBox="0 0 24 24"><path d="m12 14 4-4M3.34 19a10 10 0 1 1 17.32 0" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <h4 style="font-size:13px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; margin:0 0 6px;">99%+ PURITY</h4>
+        <p style="font-size:13px; color:#555; line-height:1.6; margin:0; font-family:'Inter',sans-serif;">Independently tested by accredited third-party labs on every single batch.</p>
+      </div>
+    </div>
+    <!-- Trust 2 -->
+    <div style="display:flex; gap:16px; align-items:flex-start;">
+      <div style="background:#0f0f0f; border:1px solid #1a1a1a; padding:12px; border-radius:12px; flex-shrink:0;">
+        <svg width="22" height="22" fill="none" stroke="#00F5FF" stroke-width="1.5" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><line x1="3" x2="21" y1="9" y2="9"/><line x1="9" x2="9" y1="21" y2="9"/></svg>
+      </div>
+      <div>
+        <h4 style="font-size:13px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; margin:0 0 6px;">SAME-DAY SHIPPING</h4>
+        <p style="font-size:13px; color:#555; line-height:1.6; margin:0; font-family:'Inter',sans-serif;">Orders placed before 1 PM PST ship the very same business day.</p>
+      </div>
+    </div>
+    <!-- Trust 3 -->
+    <div style="display:flex; gap:16px; align-items:flex-start;">
+      <div style="background:#0f0f0f; border:1px solid #1a1a1a; padding:12px; border-radius:12px; flex-shrink:0;">
+        <svg width="22" height="22" fill="none" stroke="#00F5FF" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      </div>
+      <div>
+        <h4 style="font-size:13px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; margin:0 0 6px;">COA EVERY ORDER</h4>
+        <p style="font-size:13px; color:#555; line-height:1.6; margin:0; font-family:'Inter',sans-serif;">Certificate of Analysis included for full transparency on every compound.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     ABOUT SECTION (Split Layout)
+════════════════════════════════════════════════ -->
+<section id="about" style="padding:96px 0; background:#000;">
+  <div style="max-width:1280px; margin:0 auto; padding:0 40px; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;">
+    <!-- Left: Copy -->
+    <div>
+      <div class="section-label" style="margin-bottom:12px;">About Us</div>
+      <h2 style="font-size:clamp(32px,4vw,52px); font-weight:700; letter-spacing:-0.04em; margin:0 0 6px; line-height:1.05;">PREMIUM RESEARCH</h2>
+      <h3 style="font-size:clamp(24px,3vw,40px); font-weight:700; letter-spacing:-0.04em; color:#333; margin:0 0 36px; line-height:1.05;">YOU CAN TRUST</h3>
+      <div style="display:flex; flex-direction:column; gap:18px; font-family:'Inter',sans-serif; font-size:15px; line-height:1.75; color:#666; margin-bottom:40px; max-width:480px;">
+        <p style="margin:0;">Vylix Research is a leading supplier of research-use-only compounds, committed to delivering exceptional quality at competitive prices.</p>
+        <p style="margin:0;">We pride ourselves on fast, reliable shipping — with orders shipped the same day. Trusted by researchers nationwide to provide high quality research compounds with 99%+ purity.</p>
+      </div>
+
+      <!-- Stats -->
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0; border-top:1px solid #111; padding-top:28px; margin-bottom:40px; max-width:380px;">
+        <div style="padding-right:20px; border-right:1px solid #111;">
+          <div style="font-size:26px; font-weight:700; letter-spacing:-0.03em; margin-bottom:4px;">99%+</div>
+          <div style="font-size:9px; font-weight:700; letter-spacing:0.2em; color:#444; text-transform:uppercase;">Purity</div>
+        </div>
+        <div style="padding:0 20px; border-right:1px solid #111;">
+          <div style="font-size:26px; font-weight:700; letter-spacing:-0.03em; margin-bottom:4px;">SAME</div>
+          <div style="font-size:9px; font-weight:700; letter-spacing:0.2em; color:#444; text-transform:uppercase;">Day Ship</div>
+        </div>
+        <div style="padding-left:20px;">
+          <div style="font-size:26px; font-weight:700; letter-spacing:-0.03em; margin-bottom:4px;">LAB</div>
+          <div style="font-size:9px; font-weight:700; letter-spacing:0.2em; color:#444; text-transform:uppercase;">Certified</div>
+        </div>
+      </div>
+
+      <a href="#" style="display:inline-flex; align-items:center; gap:8px; background:#fff; color:#000; padding:14px 32px; border-radius:999px; font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; text-decoration:none; transition:background 0.2s;" onmouseover="this.style.background='#e0e0e0'" onmouseout="this.style.background='#fff'">
+        LEARN MORE
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <!-- Right: Visual card -->
+    <div style="position:relative; background:linear-gradient(170deg,#0d0d0d,#000); border-radius:24px; border:1px solid #111; overflow:hidden; aspect-ratio:4/5; display:flex; align-items:center; justify-content:center; padding:32px;">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGCx3B1ZdyVLjJj5Dbvp0avutyMDudKj9-MO5kHfmyyLdrU1iS2hn8Jj37MSdhlnET7iffXkdt07Tyh8rpClAsdWMJt2YvcxfsW2--tsTuYxfW-L8MF7941_05tytbpMO3gJZuwWUYfbUbU_JKX9CDUuiW6BYKsyGaauiXdZSFaRY20zBxqPjRsXQowfcoKW4T8HE6KrvGBzTPT292ItMjQiyhu3gGv97dO1tjJDM_vdh7Ban5tOv22HwASv0ijRbmUlwZzc9ar9ia" alt="Research vial" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.35; mix-blend-mode:screen;">
+      <!-- Badge overlay -->
+      <div style="position:absolute; bottom:28px; left:28px; right:28px; background:rgba(10,10,10,0.85); backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,0.06); border-radius:12px; padding:16px 20px; display:flex; align-items:center; gap:16px;">
+        <div style="background:#fff; color:#000; font-weight:700; font-size:16px; width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0;">99%</div>
+        <div>
+          <div style="font-size:13px; font-weight:700; margin-bottom:3px;">PURITY GUARANTEED</div>
+          <div style="font-size:10px; font-weight:700; letter-spacing:0.18em; color:#555; text-transform:uppercase;">Third-Party Tested</div>
+        </div>
+      </div>
+      <!-- Year badge -->
+      <div style="position:absolute; top:28px; right:28px; border:1px solid #1a1a1a; border-radius:8px; padding:12px 16px; text-align:center; background:rgba(0,0,0,0.6);">
+        <div style="font-size:22px; font-weight:700; letter-spacing:-0.04em;">2025</div>
+        <div style="font-size:9px; font-weight:700; letter-spacing:0.18em; color:#444; text-transform:uppercase;">Est.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     CORE EXPERTISE (Research Identity — Glassmorphism)
+════════════════════════════════════════════════ -->
+<section id="expertise" style="padding:96px 0; background:#020812; position:relative; overflow:hidden;">
+  <!-- Subtle glow -->
+  <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:800px; height:400px; background:rgba(0,245,255,0.025); border-radius:50%; filter:blur(80px); pointer-events:none;"></div>
+  <div class="grid-bg" style="position:absolute; inset:0; opacity:0.25; pointer-events:none;"></div>
+
+  <div style="max-width:1280px; margin:0 auto; padding:0 40px; position:relative; z-index:2;">
+    <!-- Header -->
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:52px; gap:24px;">
+      <div>
+        <div style="font-size:10px; font-weight:700; letter-spacing:0.28em; text-transform:uppercase; color:#00F5FF; margin-bottom:12px; opacity:0.8;">Research Domains</div>
+        <h2 style="font-size:clamp(28px,3.5vw,44px); font-weight:700; letter-spacing:-0.03em; color:#d9e2ff; margin:0 0 12px;">Core Competencies</h2>
+        <p style="font-size:15px; color:#6b7a9a; max-width:520px; margin:0; line-height:1.65; font-family:'Inter',sans-serif;">Our analytical frameworks extract signal from noise across four distinct domains of technological research.</p>
+      </div>
+    </div>
+
+    <!-- Bento Grid -->
+    <div style="display:grid; grid-template-columns:2fr 1fr; grid-template-rows:auto auto; gap:16px;">
+      <!-- Card 1: Large -->
+      <div class="glass-card" style="border-radius:16px; padding:36px; position:relative; overflow:hidden; min-height:280px; display:flex; flex-direction:column; justify-content:space-between;">
+        <div style="position:absolute; top:0; right:0; width:220px; height:220px; background:rgba(0,245,255,0.04); border-radius:50%; filter:blur(60px);"></div>
+        <div>
+          <div style="width:44px; height:44px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); display:flex; align-items:center; justify-content:center; margin-bottom:20px;">
+            <span class="material-symbols-outlined exp-teal" style="font-size:22px;">monitoring</span>
+          </div>
+          <h3 style="font-size:20px; font-weight:600; color:#d9e2ff; margin:0 0 10px;">Market Intelligence</h3>
+          <p style="font-size:14px; color:#6b7a9a; line-height:1.65; margin:0; font-family:'Inter',sans-serif; max-width:420px;">Comprehensive analysis of emerging technological sectors, providing actionable insights into market dynamics, competitor positioning, and growth vectors.</p>
+        </div>
+        <div style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#00F5FF; margin-top:28px; cursor:pointer;">
+          EXPLORE DOMAIN
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="glass-card" style="border-radius:16px; padding:32px; display:flex; flex-direction:column; justify-content:space-between; min-height:280px;">
+        <div>
+          <div style="width:44px; height:44px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); display:flex; align-items:center; justify-content:center; margin-bottom:20px;">
+            <span class="material-symbols-outlined exp-blue" style="font-size:22px;">biotech</span>
+          </div>
+          <h3 style="font-size:20px; font-weight:600; color:#d9e2ff; margin:0 0 10px;">Scientific Analysis</h3>
+          <p style="font-size:14px; color:#6b7a9a; line-height:1.65; margin:0; font-family:'Inter',sans-serif;">Rigorous evaluation of fundamental research, assessing viability, scalability, and impact of pre-commercial technologies.</p>
+        </div>
+        <div style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#b6c6ed; margin-top:24px; cursor:pointer;">
+          EXPLORE DOMAIN
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="glass-card" style="border-radius:16px; padding:32px;">
+        <div style="display:grid; grid-template-columns:1fr auto; gap:32px; align-items:center;">
+          <div>
+            <div style="width:44px; height:44px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); display:flex; align-items:center; justify-content:center; margin-bottom:20px;">
+              <span class="material-symbols-outlined exp-purple" style="font-size:22px;">hub</span>
+            </div>
+            <h3 style="font-size:20px; font-weight:600; color:#d9e2ff; margin:0 0 10px;">Digital Transformation</h3>
+            <p style="font-size:14px; color:#6b7a9a; line-height:1.65; margin:0 0 20px; font-family:'Inter',sans-serif;">Architecting data-centric organizational shifts to maintain competitive advantages in rapidly evolving technical landscapes.</p>
+            <div style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#b9c7e4; cursor:pointer;">
+              EXPLORE DOMAIN
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+          <!-- Mini data viz -->
+          <div style="width:120px; height:100px; border-radius:8px; border:1px solid rgba(255,255,255,0.06); background:rgba(255,255,255,0.01); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; flex-shrink:0;">
+            <div style="position:absolute; inset:0; display:flex; align-items:stretch; padding:0 8px; gap:4px; opacity:0.2;">
+              <div style="flex:1; background:#fff;"></div>
+              <div style="flex:1; background:#fff;"></div>
+              <div style="flex:1; background:#fff;"></div>
+              <div style="flex:1; background:#fff;"></div>
+            </div>
+            <div style="width:100%; height:2px; background:linear-gradient(to right,transparent,#00F5FF,transparent); opacity:0.5; filter:blur(1px);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="glass-card" style="border-radius:16px; padding:32px; display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div style="width:44px; height:44px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); display:flex; align-items:center; justify-content:center; margin-bottom:20px;">
+            <span class="material-symbols-outlined exp-green" style="font-size:22px;">radar</span>
+          </div>
+          <h3 style="font-size:20px; font-weight:600; color:#d9e2ff; margin:0 0 10px;">Strategic Forecasting</h3>
+          <p style="font-size:14px; color:#6b7a9a; line-height:1.65; margin:0; font-family:'Inter',sans-serif;">Predictive modeling utilizing vast historical datasets to map probable futures and emerging opportunities.</p>
+        </div>
+        <div style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#41e4c0; margin-top:24px; cursor:pointer;">
+          EXPLORE DOMAIN
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     QUALITY PROMISE
+════════════════════════════════════════════════ -->
+<section style="padding:80px 0; background:#000; border-top:1px solid #0a0a0a;">
+  <div style="max-width:1100px; margin:0 auto; padding:0 40px;">
+    <div style="border:1px solid #111; padding:56px 60px; background:rgba(255,255,255,0.01);">
+      <h2 style="font-size:20px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; margin:0 0 48px;">OUR QUALITY PROMISE</h2>
+      <div style="display:flex; flex-direction:column; gap:40px;">
+        <!-- Item 1 -->
+        <div style="display:flex; gap:24px; align-items:flex-start;">
+          <div class="promise-num">01</div>
+          <div>
+            <h3 style="font-size:12px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; margin:0 0 10px;">Third-Party Testing</h3>
+            <p style="font-size:14px; color:#555; line-height:1.7; margin:0; font-family:'Inter',sans-serif; max-width:680px;">Every batch undergoes independent third-party testing to verify purity, identity, and consistency. We provide Certificates of Analysis with detailed results — every time, no exceptions.</p>
+          </div>
+        </div>
+        <!-- Divider -->
+        <div style="height:1px; background:#0d0d0d; margin-left:64px;"></div>
+        <!-- Item 2 -->
+        <div style="display:flex; gap:24px; align-items:flex-start;">
+          <div class="promise-num">02</div>
+          <div>
+            <h3 style="font-size:12px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; margin:0 0 10px;">Quality Control</h3>
+            <p style="font-size:14px; color:#555; line-height:1.7; margin:0; font-family:'Inter',sans-serif; max-width:680px;">From synthesis to packaging, we maintain the highest levels of quality assurance. Our rigorous processes ensure every product meets our exacting standards before it leaves the facility.</p>
+          </div>
+        </div>
+        <!-- Divider -->
+        <div style="height:1px; background:#0d0d0d; margin-left:64px;"></div>
+        <!-- Item 3 -->
+        <div style="display:flex; gap:24px; align-items:flex-start;">
+          <div class="promise-num">03</div>
+          <div>
+            <h3 style="font-size:12px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; margin:0 0 10px;">Transparent Sourcing</h3>
+            <p style="font-size:14px; color:#555; line-height:1.7; margin:0; font-family:'Inter',sans-serif; max-width:680px;">We source exclusively from certified manufacturing partners and maintain full chain-of-custody documentation so researchers can have complete confidence in every compound.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FEATURED INSIGHTS
+════════════════════════════════════════════════ -->
+<section id="insights" style="padding:96px 0; background:#020812; position:relative; overflow:hidden;">
+  <div class="grid-bg" style="position:absolute; inset:0; opacity:0.2; pointer-events:none;"></div>
+  <div style="max-width:1280px; margin:0 auto; padding:0 40px; position:relative; z-index:2;">
+    <!-- Header -->
+    <div style="text-align:center; margin-bottom:56px;">
+      <div style="font-size:10px; font-weight:700; letter-spacing:0.28em; text-transform:uppercase; color:#00F5FF; margin-bottom:14px; opacity:0.8;">Publications</div>
+      <h2 style="font-size:clamp(28px,3.5vw,44px); font-weight:700; letter-spacing:-0.03em; color:#d9e2ff; margin:0 0 14px;">Featured Insights</h2>
+      <p style="font-size:15px; color:#6b7a9a; max-width:480px; margin:0 auto; font-family:'Inter',sans-serif; line-height:1.65;">Recent publications and analytical reports extracted from our global data streams.</p>
+    </div>
+
+    <!-- Cards Grid -->
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px;">
+
+      <!-- Card 1 -->
+      <article class="glass-card lift" style="border-radius:16px; overflow:hidden; display:flex; flex-direction:column;">
+        <div class="insight-img-wrap">
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBaVIXATM0pDjV47CDPgDE7B5sMJ6eQrJ497AW6tenfTGpLrtao9yhE4Dy0TqY7DRpdnNVhwEz4mDsyPC7WXwxJCcC05tuATPR0Cg8vbysgl5eAx5CChj8Y_2ryHIzWfCB4ukqCPXVYZEUxsPpK_WhDAsBJb1dYcWBYmkONzMJU_UyGOGEKc3L8lgpMG-H8hhPY1xvxzjGA9x7dIkNexfuDZT34InJuR5hBrUz304ElasgkJ-lUgx8FayNPdxdQZirWRbM1QNdwn6a" alt="Cybersecurity research">
+          <div style="position:absolute; top:14px; left:14px; z-index:10; background:rgba(8,19,42,0.85); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,0.08); padding:4px 10px; border-radius:4px; font-size:10px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#fff;">Cybernetics</div>
+        </div>
+        <div style="padding:24px; flex:1; display:flex; flex-direction:column;">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px; font-size:12px; color:#6b7a9a; font-family:'Inter',sans-serif;">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+            Oct 24, 2024
+            <span style="width:3px; height:3px; border-radius:50%; background:#333; display:inline-block;"></span>
+            12 min read
+          </div>
+          <h3 style="font-size:17px; font-weight:600; color:#d9e2ff; margin:0 0 10px; line-height:1.35;">The Architecture of Quantum Resilience</h3>
+          <p style="font-size:14px; color:#6b7a9a; line-height:1.65; margin:0 0 20px; font-family:'Inter',sans-serif; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;">Analyzing the structural requirements for enterprise data systems to withstand post-quantum cryptographic threats.</p>
+          <div style="margin-top:auto;">
+            <a href="#" style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#00F5FF; text-decoration:none;">
+              READ REPORT
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="glass-card lift" style="border-radius:16px; overflow:hidden; display:flex; flex-direction:column;">
+        <div class="insight-img-wrap">
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHWNFeUleRhvfss-H5-ZK7oUomqZ0L4QBgLnPhYiWfoYmLcy1T-5RlfNULlk6mGsGCCYaqDBEnLbMd2pmmq7s60yZZZNGimiGMe6-pczZHskQBgsa8vKdr5rRF6bqNP7XKo9bnp4HE9Mj7IO-ysO2khRqTLQSNbHao0qMMK4GwPlRm6DE84BCxlj6VjEUtpS4YrHHzfMcugBabv2tktpMAaXq_8Rwh5evV0O3sqeCSNts7kV4dUjF2wtqj_MECy8lh8tfG1ppLJYBq" alt="Silicon microchip">
+          <div style="position:absolute; top:14px; left:14px; z-index:10; background:rgba(8,19,42,0.85); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,0.08); padding:4px 10px; border-radius:4px; font-size:10px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#fff;">Hardware</div>
+        </div>
+        <div style="padding:24px; flex:1; display:flex; flex-direction:column;">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px; font-size:12px; color:#6b7a9a; font-family:'Inter',sans-serif;">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+            Oct 18, 2024
+            <span style="width:3px; height:3px; border-radius:50%; background:#333; display:inline-block;"></span>
+            8 min read
+          </div>
+          <h3 style="font-size:17px; font-weight:600; color:#d9e2ff; margin:0 0 10px; line-height:1.35;">Supply Chain Topologies in Silicon Fabrication</h3>
+          <p style="font-size:14px; color:#6b7a9a; line-height:1.65; margin:0 0 20px; font-family:'Inter',sans-serif; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;">A structural analysis of global dependencies in next-generation semiconductor manufacturing node progression.</p>
+          <div style="margin-top:auto;">
+            <a href="#" style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#00F5FF; text-decoration:none;">
+              READ REPORT
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="glass-card lift" style="border-radius:16px; overflow:hidden; display:flex; flex-direction:column;">
+        <div class="insight-img-wrap">
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjQjU1ZPABMgP7pxmSBFXqKRP79e_67Xc6BQIvwGM5djbTojpbP6bQ8_uksaGAPPVaNhelGV-4bjsrikv7a03tfz6O6hQRXE68b_B32ahFeMHu_Yv23z7UrwSq-5uywI2NcnUwanHKz8RPG7DrcEXszPo7DwXuWD57fM3XfHFDPzWpI_zL1VgFV2-bsszgZ47U9qpZ2wl59HAj8Vh3znmzT0Snyx_znBBHWE2TpQ7giJgJD0dInGpzD-XkDoCulAUUxpShrSHc9v-F" alt="Data visualization">
+          <div style="position:absolute; top:14px; left:14px; z-index:10; background:rgba(8,19,42,0.85); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,0.08); padding:4px 10px; border-radius:4px; font-size:10px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#fff;">Data Science</div>
+        </div>
+        <div style="padding:24px; flex:1; display:flex; flex-direction:column;">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px; font-size:12px; color:#6b7a9a; font-family:'Inter',sans-serif;">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+            Oct 12, 2024
+            <span style="width:3px; height:3px; border-radius:50%; background:#333; display:inline-block;"></span>
+            15 min read
+          </div>
+          <h3 style="font-size:17px; font-weight:600; color:#d9e2ff; margin:0 0 10px; line-height:1.35;">Algorithmic Density and Market Velocity</h3>
+          <p style="font-size:14px; color:#6b7a9a; line-height:1.65; margin:0 0 20px; font-family:'Inter',sans-serif; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;">Correlating the complexity of institutional trading algorithms with micro-fluctuations in modern equity markets.</p>
+          <div style="margin-top:auto;">
+            <a href="#" style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#00F5FF; text-decoration:none;">
+              READ REPORT
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- View All -->
+    <div style="text-align:center; margin-top:48px;">
+      <a href="#" style="display:inline-flex; align-items:center; gap:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.02); color:#d9e2ff; padding:12px 28px; border-radius:8px; font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; text-decoration:none; transition:background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.05)'" onmouseout="this.style.background='rgba(255,255,255,0.02)'">
+        VIEW ALL PUBLICATIONS
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     TRUST INDICATORS (4 col)
+════════════════════════════════════════════════ -->
+<section style="padding:60px 0; background:#000; border-top:1px solid #0d0d0d;">
+  <div style="max-width:1280px; margin:0 auto; padding:0 40px; display:grid; grid-template-columns:repeat(4,1fr); gap:0;">
+    <div class="trust-card" style="border-right:none;">
+      <p style="font-size:22px; font-weight:700; margin:0 0 4px; letter-spacing:-0.02em;">LAB</p>
+      <p style="font-size:10px; font-weight:700; letter-spacing:0.2em; color:#444; text-transform:uppercase; margin:0 0 14px;">Certified</p>
+      <p style="font-size:12px; color:#444; line-height:1.55; margin:0; font-family:'Inter',sans-serif;">Manufactured in certified research facilities</p>
+    </div>
+    <div class="trust-card" style="border-left:1px solid #111; border-right:none;">
+      <p style="font-size:22px; font-weight:700; margin:0 0 4px; letter-spacing:-0.02em;">99%+</p>
+      <p style="font-size:10px; font-weight:700; letter-spacing:0.2em; color:#444; text-transform:uppercase; margin:0 0 14px;">Purity</p>
+      <p style="font-size:12px; color:#444; line-height:1.55; margin:0; font-family:'Inter',sans-serif;">Third-party verified quality assurance</p>
+    </div>
+    <div class="trust-card" style="border-left:1px solid #111; border-right:none;">
+      <p style="font-size:22px; font-weight:700; margin:0 0 4px; letter-spacing:-0.02em;">SAME</p>
+      <p style="font-size:10px; font-weight:700; letter-spacing:0.2em; color:#444; text-transform:uppercase; margin:0 0 14px;">Day Ship</p>
+      <p style="font-size:12px; color:#444; line-height:1.55; margin:0; font-family:'Inter',sans-serif;">Orders before 1 PM PST dispatched same day</p>
+    </div>
+    <div class="trust-card" style="border-left:1px solid #111;">
+      <p style="font-size:22px; font-weight:700; margin:0 0 4px; letter-spacing:-0.02em;">COA</p>
+      <p style="font-size:10px; font-weight:700; letter-spacing:0.2em; color:#444; text-transform:uppercase; margin:0 0 14px;">Included</p>
+      <p style="font-size:12px; color:#444; line-height:1.55; margin:0; font-family:'Inter',sans-serif;">Certificate of Analysis with every batch</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════ -->
+<footer style="background:#000; border-top:1px solid #0d0d0d; padding:72px 0 0;">
+  <div style="max-width:1280px; margin:0 auto; padding:0 40px;">
+    <!-- Top Row -->
+    <div style="display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:48px; margin-bottom:56px;">
+      <!-- Brand -->
+      <div>
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+          <div style="width:28px; height:28px; border-radius:6px; background:rgba(0,245,255,0.07); border:1px solid rgba(0,245,255,0.2); display:flex; align-items:center; justify-content:center;">
+            <span class="material-symbols-outlined" style="color:#00F5FF; font-size:16px; font-variation-settings:'FILL' 1;">science</span>
+          </div>
+          <span style="font-size:18px; font-weight:700; letter-spacing:-0.04em;">VYLIX</span>
+        </div>
+        <div style="font-size:10px; font-weight:700; letter-spacing:0.22em; color:#333; text-transform:uppercase; margin-bottom:18px;">RESEARCH</div>
+        <p style="font-size:13px; color:#444; line-height:1.7; margin:0; font-family:'Inter',sans-serif; max-width:240px;">Premium research compounds with 99%+ purity. Third-party tested and trusted by researchers worldwide.</p>
+      </div>
+
+      <!-- Navigation -->
+      <div>
+        <h4 style="font-size:10px; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; margin:0 0 24px; color:#fff;">Navigation</h4>
+        <nav style="display:flex; flex-direction:column;">
+          <a href="#" class="footer-link">Shop Collection</a>
+          <a href="#" class="footer-link">About Us</a>
+          <a href="#" class="footer-link">COAs & Test Results</a>
+          <a href="#" class="footer-link">Track Your Order</a>
+          <a href="#" class="footer-link">FAQ</a>
+          <a href="#" class="footer-link">Research Partner Program</a>
+        </nav>
+      </div>
+
+      <!-- Legal -->
+      <div>
+        <h4 style="font-size:10px; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; margin:0 0 24px; color:#fff;">Legal</h4>
+        <nav style="display:flex; flex-direction:column;">
+          <a href="#" class="footer-link">Terms & Conditions</a>
+          <a href="#" class="footer-link">Privacy Policy</a>
+          <a href="#" class="footer-link">Refund & Return</a>
+          <a href="#" class="footer-link">Shipping Policy</a>
+          <a href="#" class="footer-link">Research Ethics</a>
+        </nav>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h4 style="font-size:10px; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; margin:0 0 24px; color:#fff;">Contact</h4>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <a href="mailto:support@vylixresearch.com" style="display:flex; align-items:center; gap:8px; font-size:13px; color:#444; text-decoration:none; transition:color 0.2s; font-family:'Inter',sans-serif;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#444'">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            support@vylixresearch.com
+          </a>
+          <div style="display:flex; align-items:center; gap:8px; font-size:13px; color:#444; font-family:'Inter',sans-serif;">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            United States
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Disclaimer -->
+    <div style="border-top:1px solid #0d0d0d; padding:28px 0;">
+      <h5 style="font-size:9px; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; color:#333; margin:0 0 10px;">Disclaimer</h5>
+      <p style="font-size:11px; color:#2e2e2e; line-height:1.7; margin:0; font-family:'Inter',sans-serif; text-align:justify; max-width:900px;">
+        All products on this site are for research and development use only — not for human use of any kind. These statements have not been evaluated by the US Food and Drug Administration and are not intended to diagnose, treat, cure, or prevent any disease. Vylix Research is a chemical supplier, not a compounding pharmacy or compounding facility under 503A, and not an outsourcing facility under 503B, of the Federal Food, Drug, and Cosmetic Act.
+      </p>
+    </div>
+
+    <!-- Copyright -->
+    <div style="border-top:1px solid #0a0a0a; padding:20px 0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div style="font-size:11px; color:#2e2e2e; font-family:'Inter',sans-serif;">© 2026 VYLIX RESEARCH. All rights reserved.</div>
+      <div style="font-size:10px; font-weight:700; letter-spacing:0.18em; color:#2e2e2e; text-transform:uppercase; text-align:right; font-family:'Inter',sans-serif;">
+        FOR RESEARCH AND LABORATORY USE ONLY.<br>
+        NOT FOR HUMAN OR ANIMAL CONSUMPTION.
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════
+     RESPONSIVE + JS
+════════════════════════════════════════════════ -->
+<style>
+  @media (max-width: 900px) {
+    .hidden-mobile { display: none !important; }
+    #menu-toggle { display: block !important; }
+    .hero-orb { display: none !important; }
+    [style*="grid-template-columns:repeat(4,1fr)"] { grid-template-columns: repeat(2,1fr) !important; }
+    [style*="grid-template-columns:2fr 1fr"] { grid-template-columns: 1fr !important; }
+    [style*="grid-template-columns:1fr 1fr"] { grid-template-columns: 1fr !important; }
+    [style*="grid-template-columns:1.4fr 1fr 1fr 1fr"] { grid-template-columns: 1fr 1fr !important; }
+    [style*="grid-template-columns:repeat(3,1fr)"] { grid-template-columns: 1fr !important; }
+    [style*="padding:0 40px"] { padding-left: 20px !important; padding-right: 20px !important; }
+    [style*="padding:56px 60px"] { padding: 32px 24px !important; }
+    .trust-card { border-left: none !important; border-right: none !important; }
+  }
+  @media (max-width: 600px) {
+    [style*="grid-template-columns:repeat(4,1fr)"] { grid-template-columns: 1fr 1fr !important; }
+    [style*="grid-template-columns:repeat(3,1fr)"] { grid-template-columns: 1fr !important; }
+  }
+</style>
+
+<script>
+  function toggleMenu() {
+    const menu = document.getElementById('mobile-menu');
+    menu.classList.toggle('open');
+  }
+
+  // Subtle header scroll effect
+  window.addEventListener('scroll', () => {
+    const h = document.getElementById('site-header');
+    if (window.scrollY > 40) {
+      h.style.background = 'rgba(0,0,0,0.97)';
+    } else {
+      h.style.background = 'rgba(0,0,0,0.88)';
+    }
+  });
+</script>
+</body>
+</html>
